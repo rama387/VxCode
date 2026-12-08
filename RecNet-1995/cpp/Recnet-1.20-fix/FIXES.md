@@ -13,7 +13,7 @@ FIX 1 - Rec_math.cpp, CalculateMoments: quinto invariante di Hu
           phi5 = A + 9*B*x^2 - y^2  anziche'  A + B*(3*x^2 - y^2)
   FIX   : (3*mms[2][1]-mms[0][3])*(mms[2][1]+mms[0][3])*
           (3*pow(mms[3][0]+mms[1][2],2)-pow(mms[2][1]+mms[0][3],2))
-  IMPATTO: la feature restava discriminante (la stessa formula era applicata
+  IMPATTO: la caratteristica restava discriminante (la stessa formula era applicata
           ad addestramento e riconoscimento), ma il valore non era la phi5
           canonica di Hu (1962). I pattern set d'epoca allenati con il bug
           non sono compatibili con la phi5 corretta.
@@ -79,6 +79,6 @@ NOTE
   nell'archivio per fedelta' storica, non compilare.
 * Il makefile resta quello Visual C++ 4.x (Win32); Recnet.def e' il fossile
   Win16 dell'epoca tesi, ininfluente per la build a 32 bit.
-* Il port completo del motore (Hu + backprop + presa) vive in
+* Il porting completo del motore (Hu + backpropagation + presa) vive in
   ../porting-python/ (e, in formule vive, nel workbook Excel della
   conversazione d'origine).

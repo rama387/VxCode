@@ -13,27 +13,27 @@ poi calcolava i punti di presa per una pinza a 3 dita a 120 gradi.
 ## Contenuto della repository
 
 ```
-porting-python/            Port Python/NumPy del motore (fedele al C++ del 1995)
-    recnet.py              Motore: shape, Hu, TNet 6-8-3, training, demo
+porting-python/            Porting Python/NumPy del motore (fedele al C++ del 1995)
+    recnet.py              Motore: sagome, Hu, TNet 6-8-3, addestramento, demo
     experiments.py         Esperimenti A (bug phi5) e B (bug srand)
 cpp/Recnet-1.20-fix/       Progetto C++ originale 1.20 con 6 correzioni marcate
                            [fix 2026-12-08] + icone ICO e BMP ricostruite + FIXES.md
 ```
 
-## Port Python
+## Porting Python
 
 Requisito: Python 3 con NumPy.
 
 ```bash
 cd porting-python
-python3 recnet.py        # training + demo staffa L ruotata di 17 gradi
+python3 recnet.py        # addestramento + demo staffa L ruotata di 17 gradi
 python3 experiments.py   # esperimenti sui due bug storici
 ```
 
-Il port è fedele all'implementazione del 1995: formula dell'asse principale della tesi,
-inizializzazione Nguyen-Widrow, momentum con scalamento (1-mc) come in Rec_bkpx.cpp,
-training con revert e clamp dei pesi, scansione dei raggi per i punti di presa.
-Riproduce i risultati della sessione 1995: convergenza al goal (MME <= 0.01) in 99
+Il porting è fedele all'implementazione del 1995: formula dell'asse principale della tesi,
+inizializzazione Nguyen-Widrow, momento con scalamento (1-mc) come in Rec_bkpx.cpp,
+addestramento con ripristino e vincolo dei pesi, scansione dei raggi per i punti di presa.
+Riproduce i risultati della sessione 1995: convergenza all'obiettivo (MME <= 0.01) in 99
 epoche con accuratezza 100% sul pattern set di 36 elementi (3 classi x 12 rotazioni).
 
 ### Esperimento A: il bug della phi5 di Hu
@@ -42,8 +42,9 @@ In `CalculateMoments` (rec_math.cpp) la formula 1995 della phi5 conteneva un err
 trascrizione: `pow(3*x,2)` produceva 9x^2 invece di 3x^2, con la sottrazione di y^2
 esterna al prodotto. Risultato sperimentale: la rete con il bug converge in 100 epoche
 contro 99 della formula corretta, con accuratezza 100% in entrambi i casi. Il bug non
-comprometteva il riconoscimento: la stessa formula deterministica era applicata sia al
-training sia al riconoscimento, quindi il valore restava una feature discriminante.
+comprometteva il riconoscimento: la stessa formula deterministica era applicata sia
+all'addestramento sia al riconoscimento, quindi il valore restava una caratteristica
+discriminante.
 Il costo era solo un numero che non era la phi5 canonica di Hu (1962).
 
 ### Esperimento B: il reseed di srand nel ciclo dei tentativi
@@ -63,8 +64,8 @@ realtà un artefatto del reseed, non del metodo.
 una per una in [FIXES.md](cpp/Recnet-1.20-fix/FIXES.md): phi5 di Hu, reseed di
 srand, slot sbagliato in SaveTempSet per le reti a 3 strati, x>hei al posto di
 x>wid in RectSurround, copia di tkangle non inizializzato nel ramo VY di LoadSet,
-e le coppie di ID duplicati in resource.h chiarite (in dialog diversi, nessun
-conflitto a runtime).
+e le coppie di ID duplicati in resource.h chiarite (in finestre di dialogo diverse,
+nessun conflitto in esecuzione).
 
 Le 7 icone ICO 32x32 a 16 colori e STATCALC.BMP (48x24, grafico dell'errore) sono
 ricostruite in modo deterministico dallo script `resources.py` nella cartella del

@@ -1,26 +1,27 @@
 # -*- coding: utf-8 -*-
 """
-RecNet 1995 - Port Python del motore
-====================================
+RecNet 1995 - Porting Python del motore
+======================================
 
-Port fedele del motore di RecNet 1.2 ("Recognition Network"), il software
+Porting fedele del motore di RecNet 1.2 ("Recognition Network"), il software
 della tesi di laurea "Analisi di immagini in linea per riconoscimento e
 presa di componenti meccanici con presentazione casuale" (Vincenzo
 Cusolito, Padova, A.A. 1994-1995).
 
 Cosa e' portato:
-  * silhouettes binarie 64x64 di componenti piane e rotazione nearest-neighbour
-    (il corrispettivo di GeomOpArray senza la diffusione anti-clipping);
+  * sagome binarie 64x64 di componenti piane e rotazione a vicino piu'
+    prossimo (il corrispettivo di GeomOpArray senza la diffusione
+    anti-sforatura);
   * momenti centrali e sette invarianti di Hu (CalculateMoments in rec_math.cpp),
     in entrambe le versioni: la phi5 corretta e quella del 1995 (con il bug);
   * l'angolo dell'asse principale con la formula della tesi
     (atan2(mu21+mu03, mu30+mu12), scelta deliberata per rompere la simmetria
     di basso ordine sulle figure speculari) e la formula standard;
   * la rete 6-8-3 di Rec_bkpx: strato nascosto tansig, uscita lineare,
-    inizializzazione Nguyen-Widrow, backprop con momento in cui il passo e'
-    scalato di (1-mc) come nell'originale (learnbpm: lr effettivo 5e-4 con
-    momentum 0.95), learning rate adattivo x1.05/x0.7 con azzeramento del
-    momento sul peggioramento (regola del "10x" del 1995);
+    inizializzazione Nguyen-Widrow, backpropagation con momento in cui il
+    passo e' scalato di (1-mc) come nell'originale (learnbpm: lr effettivo
+    5e-4 con momento 0.95), tasso di apprendimento adattivo x1.05/x0.7 con
+    azzeramento del momento sul peggioramento (regola del "10x" del 1995);
   * la scansione radiale dei punti di presa (TransCatchPoints) e la
     conversione pixel-millimetri.
 
@@ -30,7 +31,7 @@ Differenze dichiarate rispetto al 1995:
     con bug_phi5=True);
   * gli ingressi della rete sono standardizzati (z-score sul pattern set):
     nel 1995 gli invarianti entravano scalati com'erano;
-  * il ciclo di training ripristina i pesi sul peggioramento (revert):
+  * il ciclo di addestramento ripristina i pesi sul peggioramento:
     il 1995 si limitava ad abbassare il tasso, senza ripristino.
 
 Solo dipendenza: numpy.
@@ -82,7 +83,7 @@ MAKERS = [shape_L, shape_flange, shape_plate]
 
 
 def rotate(img, deg):
-    """Rotazione nearest-neighbour attorno al centro."""
+    """Rotazione a vicino piu' prossimo attorno al centro."""
     t = math.radians(deg)
     ct, st = math.cos(t), math.sin(t)
     out = np.zeros_like(img)
@@ -194,8 +195,8 @@ class TNet:
 
     def train(self, X, Y, lr=LR, mc=MC, goal_mme=ERR_GOAL_MME,
               max_epoch=50000, seed_label=""):
-        """Backprop con momento (1-mc)*lr*grad + mc*delta_prev e lr adattivo.
-        Ritorna (curve, epoche_al_goal, mme_finale, accuratezza)."""
+        """Backpropagation con momento (1-mc)*lr*grad + mc*delta_prev e lr adattivo.
+        Ritorna (curve, epoche_alla_meta, mme_finale, accuratezza)."""
         n, q = X.shape[0], Y.shape[1]
         goal_sse = goal_mme * n * q
         dW1 = np.zeros_like(self.W1); db1 = np.zeros_like(self.b1)
@@ -224,7 +225,7 @@ class TNet:
                 lr = max(lrmin, lr * 0.7)          # abbassa il tasso
                 dW1 = np.zeros_like(self.W1); db1 = np.zeros_like(self.b1)
                 dW2 = np.zeros_like(self.W2); db2 = np.zeros_like(self.b2)
-                new = prev                          # e ripristina (revert)
+                new = prev                          # e ripristina i pesi
             else:
                 lr = min(lrmax, lr * 1.05)
                 self.W1, self.b1, self.W2, self.b2 = W1n, b1n, W2n, b2n
@@ -314,7 +315,7 @@ def grip_points(img, teta, cx, cy, fingers=3, finger_angle=120.0,
 # --------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    print("RecNet 1995 - port Python del motore")
+    print("RecNet 1995 - porting Python del motore")
     print("Pattern set: 3 classi x 12 rotazioni (0..330 gradi)\n")
 
     X, Y, meta = build_pattern_set(bug_phi5=False)
@@ -322,7 +323,7 @@ if __name__ == "__main__":
 
     net = TNet(seed=11)
     curve, ep_goal, mme, acc = net.train(Xz, Y)
-    print("Training: epoche al goal (MME <= %.2f): %s | MME finale %.6f | accuratezza %.0f%%"
+    print("Addestramento: epoche all'obiettivo (MME <= %.2f): %s | MME finale %.6f | accuratezza %.0f%%"
           % (ERR_GOAL_MME, ep_goal, mme, acc * 100))
 
     demo = rotate(shape_L(), 17)          # staffa a 17 gradi: generalizza

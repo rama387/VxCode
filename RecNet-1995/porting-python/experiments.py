@@ -31,12 +31,12 @@ def experiment_phi5():
         net = TNet(seed=11)
         _, ep_goal, mme, acc = net.train(Xz, Y)
         results[label] = (ep_goal, mme, acc)
-        print("%-18s epoche al goal (MME <= %.2f): %4s | MME finale %.6f | accuratezza %.0f%%"
+        print("%-18s epoche all'obiettivo (MME <= %.2f): %4s | MME finale %.6f | accuratezza %.0f%%"
               % (label, ERR_GOAL_MME, ep_goal, mme, acc * 100))
     print()
     print("Conclusione: il bug di trascrizione non comprometteva il riconoscimento.")
-    print("La stessa formula deterministica era applicata sia al training sia al")
-    print("riconoscimento, quindi il valore restava una feature discriminante:")
+    print("La stessa formula deterministica era applicata sia all'addestramento sia al")
+    print("riconoscimento, quindi il valore restava una caratteristica discriminante:")
     print("il costo era solo un numero che non era la phi5 canonica di Hu (1962).")
     return results
 
