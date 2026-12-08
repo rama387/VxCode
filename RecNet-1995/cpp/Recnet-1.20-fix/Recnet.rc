@@ -1,0 +1,609 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+#include "ver.h"
+
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Italian (Italy) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ITA)
+#ifdef _WIN32
+LANGUAGE LANG_ITALIAN, SUBLANG_ITALIAN
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+1 VERSIONINFO
+ FILEVERSION 1,16,0,1
+ PRODUCTVERSION 1,49,0,5
+ FILEFLAGSMASK 0x7L
+#ifdef _DEBUG
+ FILEFLAGS 0x3L
+#else
+ FILEFLAGS 0x2L
+#endif
+ FILEOS 0x1L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "Autore", "Vincenzo Cusolito\0"
+            VALUE "CompanyName", "Engineering Studies\0"
+            VALUE "FileDescription", "Riconoscimento e presa di parti piane\0"
+            VALUE "FileVersion", "1.15.0\0"
+            VALUE "InternalName", "RECNET\0"
+            VALUE "OriginalFilename", "RECNET.EXE\0"
+            VALUE "ProductName", "Recognition Network\0"
+            VALUE "ProductVersion", "1.20\0"
+            VALUE "Thanks", "ancoco, stivetti, rodorno\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+REC_MENU MENU DISCARDABLE 
+BEGIN
+    POPUP "&Pattern Set"
+    BEGIN
+        MENUITEM "&Nuovo",                      ID_NEWPATSET
+        MENUITEM "&Apri...",                    ID_OPENPATSET
+        MENUITEM "&Modifica",                   ID_EDITPATSET
+        MENUITEM "&Salva",                      ID_SAVEPATSET
+        MENUITEM SEPARATOR
+        MENUITEM "Op&zioni...",                 ID_OPTIONSET
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci\tAlt+F4",               ID_EXIT
+    END
+    POPUP "Propagazione in&versa"
+    BEGIN
+        MENUITEM "Calcola &pesi-bias",          ID_CALCBP
+        MENUITEM SEPARATOR
+        MENUITEM "Pa&rametri...",               ID_PARAMBP
+    END
+    POPUP "&Riconoscimento"
+    BEGIN
+        MENUITEM "&Apri",                       ID_RECKON
+    END
+    POPUP "&Immagini"
+    BEGIN
+        MENUITEM "&Array",                      ID_ARRAY
+        MENUITEM "&Bitmap",                     ID_BITMAP
+    END
+    POPUP "\a&Aiuto"
+    BEGIN
+        MENUITEM "&Informazioni",               ID_ABOUT, HELP
+    END
+END
+
+REC_ARR MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Apri...",                    ID_OPENARR
+        MENUITEM "&Copia",                      ID_COPYARR
+        MENUITEM "A&pri esteso...",             ID_OPENARX
+        MENUITEM "Sal&va esteso",               ID_SAVEARX
+        MENUITEM SEPARATOR
+        MENUITEM "&Scan",                       ID_SCANARR
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci\tAlt+F4",               ID_EXIT
+    END
+    POPUP "&Opzioni"
+    BEGIN
+        MENUITEM "&Modifica...",                ID_EDITARR
+        MENUITEM "&Converti",                   ID_CONVARR
+        MENUITEM SEPARATOR
+        MENUITEM "Conversione &batch...",       ID_BATCHARR
+    END
+END
+
+REC_BMP MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Apri...",                    ID_OPENBMP
+        MENUITEM "&Copia",                      ID_COPYBMP
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci\tAlt+F4",               ID_EXIT
+    END
+    POPUP "&Opzioni"
+    BEGIN
+        MENUITEM "&Informazioni...",            ID_INFOBMP
+        MENUITEM "&Converti",                   ID_CONVBMP
+        MENUITEM SEPARATOR
+        MENUITEM "Conversione &batch...",       ID_BATCHBMP
+    END
+END
+
+REC_CATCH MENU DISCARDABLE 
+BEGIN
+    MENUITEM "&<<",                         ID_PRECIMG, GRAYED
+    POPUP "&Opzioni"
+    BEGIN
+        MENUITEM "&Informazioni...",            ID_INFOIMG
+        MENUITEM "&Presa...",                   ID_CATCHMODE
+    END
+    MENUITEM "&>>",                         ID_NEXTIMG
+END
+
+REC_CALC MENU DISCARDABLE 
+BEGIN
+    POPUP "&Opzioni"
+    BEGIN
+        MENUITEM "&Avvio",                      ID_STARTSTOP
+        MENUITEM "&Pausa",                      ID_CALCPAUSE
+        MENUITEM SEPARATOR
+        MENUITEM "&Parametri",                  ID_RTPARAM
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci",                       ID_EXIT
+    END
+END
+
+REC_RECK MENU DISCARDABLE 
+BEGIN
+    POPUP "&Immagine"
+    BEGIN
+        MENUITEM "&Scan",                       ID_SCAN
+        MENUITEM "Ca&rica...",                  ID_LOADARR
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci",                       ID_EXIT
+    END
+    POPUP "&Metrica"
+    BEGIN
+        MENUITEM "&Informazioni...",            ID_GETMETRIC
+        MENUITEM SEPARATOR
+        MENUITEM "&Calibrazione",               ID_CALIBPROC
+    END
+END
+
+REC_CALIB MENU DISCARDABLE 
+BEGIN
+    POPUP "&Opzioni"
+    BEGIN
+        MENUITEM "Ca&rica...",                  ID_LOADARR
+        MENUITEM "&Parametri",                  ID_SETMETRIC
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci",                       ID_EXIT
+    END
+    POPUP "&Aiuto"
+    BEGIN
+        MENUITEM "&Argomento",                  ID_HELP
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+ABOUTBOX DIALOG DISCARDABLE  73, 77, 166, 97
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Informazioni"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            "REC_ICON",-1,10,10,18,20,WS_GROUP
+    LTEXT           "RecNet 1.2",4,44,8,70,8
+    LTEXT           "by Vincenzo Cusolito",-1,44,20,70,8
+    LTEXT           "Memoria libera:",-1,44,40,52,8
+    LTEXT           "",2,100,40,32,8
+    LTEXT           "Risorse libere:",-1,44,52,52,8
+    LTEXT           "",3,100,52,32,8
+    DEFPUSHBUTTON   "OK",IDOK,116,72,40,16,WS_GROUP
+END
+
+ARRAYEDITBOX DIALOG DISCARDABLE  41, 51, 170, 157
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Modifica Array"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "&Chiudi",ID_CLOSEARRBOX,121,9,40,15,WS_GROUP
+    PUSHBUTTON      "AR&X",ID_XNORM,121,33,40,15
+    PUSHBUTTON      "&Salva",IDOK,121,57,40,15
+    PUSHBUTTON      "&Anteprima",ID_PREVIEW,121,81,40,15
+    GROUPBOX        "Toni",-1,5,2,108,98,WS_GROUP
+    RADIOBUTTON     "Nessuna operazione",ID_NULL,13,14,78,10,WS_GROUP | 
+                    WS_TABSTOP
+    RADIOBUTTON     "Converti in bianco e nero",ID_BLACKWHITE,13,31,92,8
+    RADIOBUTTON     "Schiarisci mezzitoni",ID_CLEARHALFTONE,13,49,76,8
+    RADIOBUTTON     "Scurisci mezzitoni",ID_DARKHALFTONE,13,67,80,8
+    RADIOBUTTON     "Soglia in grigio",ID_THRESHOLD,13,85,60,10
+    EDITTEXT        ID_THRBOX,78,83,24,12
+    GROUPBOX        "Geometria",-1,5,102,158,50,WS_GROUP
+    LTEXT           "Rotazione [°]",-1,11,116,44,8
+    EDITTEXT        ID_ROTBOX,57,114,24,12,WS_GROUP
+    LTEXT           "Zoom [%]",-1,87,116,32,8
+    EDITTEXT        ID_ZOOMBOX,131,114,24,12
+    LTEXT           "Offset X [pix]",-1,11,136,44,8
+    EDITTEXT        ID_XOFFSET,57,134,24,12
+    LTEXT           "Offset Y [pix]",-1,87,136,44,8
+    EDITTEXT        ID_YOFFSET,131,134,24,12
+END
+
+MBINFOBOX DIALOG DISCARDABLE  41, 51, 155, 77
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Informazioni Bitmap"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "&OK",IDOK,108,52,40,15,WS_GROUP
+    LTEXT           "Nome del file:",-1,4,4,46,8
+    LTEXT           "Text",ID_MBNAME,28,16,120,8
+    LTEXT           "Dimensione:",-1,4,28,44,8
+    RTEXT           "",ID_MBSIZE,52,28,40,8
+    LTEXT           "Altezza:",-1,20,40,28,8
+    RTEXT           "",ID_MBHEI,52,41,40,8
+    LTEXT           "Larghezza:",-1,8,52,38,8
+    RTEXT           "",ID_MBWID,52,52,40,8
+    LTEXT           "Colori:",-1,24,64,24,8
+    RTEXT           "",ID_MBCOL,52,64,40,8
+END
+
+PATSETBOX DIALOG DISCARDABLE  38, 44, 231, 141
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Pattern Set"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Array selezionati:",IDC_STATIC,8,8,60,8
+    LTEXT           "",ID_NUMSEL,72,8,16,8
+    LISTBOX         ID_BOXLIST,8,20,168,112,LBS_SORT | LBS_NOINTEGRALHEIGHT | 
+                    LBS_EXTENDEDSEL | WS_VSCROLL | WS_GROUP | WS_TABSTOP
+    DEFPUSHBUTTON   "&Esegui",IDOK,184,20,40,16,WS_GROUP
+    PUSHBUTTON      "Chiu&di",IDCANCEL,184,44,40,16
+    PUSHBUTTON      "&Aggiungi",ID_ADDARR,184,68,40,16
+    PUSHBUTTON      "E&limina",ID_DELARR,184,92,40,16
+    PUSHBUTTON      "&Presa",ID_CATCHMODE,184,116,39,16
+END
+
+CATCHBOX DIALOG DISCARDABLE  20, 33, 231, 151
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Informazioni sul pattern"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "Invarianti",IDC_STATIC,152,4,72,116
+    LTEXT           "1°=",IDC_STATIC,160,16,12,8
+    LTEXT           "",ID_F1,176,16,44,8
+    LTEXT           "2°=",IDC_STATIC,160,30,12,8
+    LTEXT           "",ID_F2,176,30,44,8
+    LTEXT           "3°=",IDC_STATIC,160,44,12,8
+    LTEXT           "",ID_F3,176,44,44,8
+    LTEXT           "4°=",IDC_STATIC,160,59,12,8
+    LTEXT           "",ID_F4,176,59,44,8
+    LTEXT           "5°=",IDC_STATIC,160,74,12,8
+    LTEXT           "",ID_F5,176,74,44,8
+    LTEXT           "6°=",IDC_STATIC,160,89,12,8
+    LTEXT           "",ID_F6,176,89,44,8
+    LTEXT           "7°=",IDC_STATIC,160,104,12,8
+    LTEXT           "",ID_F7,176,104,44,8
+    GROUPBOX        "Punti di presa",IDC_STATIC,8,64,136,56
+    LTEXT           "Punto",IDC_STATIC,16,88,20,10
+    RTEXT           "X",IDC_STATIC,64,88,20,10
+    RTEXT           "Y",IDC_STATIC,96,88,20,10
+    COMBOBOX        ID_SELCP,16,100,32,48,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    RTEXT           "",ID_0X,60,102,26,10
+    RTEXT           "",ID_0Y,92,102,26,10
+    LTEXT           "",ID_CATCHDIR,16,76,104,8
+    GROUPBOX        "Geometria",IDC_STATIC,8,4,136,56
+    LTEXT           "X baricentro =",IDC_STATIC,15,16,52,8
+    LTEXT           "",ID_BX,63,16,44,8
+    LTEXT           "Y baricentro =",IDC_STATIC,15,30,52,8
+    LTEXT           "",ID_BY,63,28,44,8
+    LTEXT           "Angolo asse principale =",IDC_STATIC,15,44,84,8
+    LTEXT           "",ID_TETA,103,44,36,8
+    DEFPUSHBUTTON   "&Ok",IDOK,84,128,60,16,WS_GROUP
+END
+
+BACKPARMBOX DIALOG DISCARDABLE  50, 50, 219, 127
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Parametri"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "",IDC_STATIC,8,4,151,25
+    LTEXT           "Errore obiettivo",IDC_STATIC,16,14,56,8
+    EDITTEXT        ID_ERRGOAL,116,14,36,12,ES_AUTOHSCROLL
+    GROUPBOX        "",IDC_STATIC,8,33,152,87
+    LTEXT           "Massimo numero di epoche",IDC_STATIC,16,45,91,8
+    EDITTEXT        ID_MAXEPOCH,116,45,36,12,ES_AUTOHSCROLL
+    LTEXT           "Frequenza di visualizzazione",IDC_STATIC,16,64,100,8
+    EDITTEXT        ID_DISPFREQ,116,64,36,12,ES_AUTOHSCROLL
+    LTEXT           "Frequenza di salvataggio",IDC_STATIC,16,83,84,8
+    EDITTEXT        ID_SAVEFREQ,116,83,36,12,ES_AUTOHSCROLL
+    CONTROL         "Conferma raddoppio epoche",ID_ASKDOUBLE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,16,103,105,10
+    DEFPUSHBUTTON   "&Chiudi",IDOK,168,12,44,16,WS_GROUP
+    PUSHBUTTON      "&Default",ID_DEFPARM,168,40,44,16
+    PUSHBUTTON      "A&vanzati",ID_ADVPARM,168,68,44,16
+    PUSHBUTTON      "Ca&lcolo",ID_CALCFROMPARAM,168,96,44,16
+END
+
+BACKSTRUCTBOX DIALOG DISCARDABLE  0, 0, 223, 177
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Parametri avanzati"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "Struttura",IDC_STATIC,8,8,100,76
+    LTEXT           "Numero",IDC_STATIC,16,21,28,11
+    LTEXT           "Lineare",IDC_STATIC,44,21,28,11
+    LTEXT           "Sigmoide",IDC_STATIC,72,21,34,11
+    CONTROL         " 1",ID_LAY1,"Button",BS_AUTORADIOBUTTON | WS_GROUP,16,
+                    36,24,10
+    CONTROL         " 2",ID_LAY2,"Button",BS_AUTORADIOBUTTON,16,52,24,10
+    CONTROL         " 3",ID_LAY3,"Button",BS_AUTORADIOBUTTON,16,68,24,10
+    CONTROL         "",ID_LAYLIN1,"Button",BS_AUTORADIOBUTTON | WS_GROUP,52,
+                    36,8,10
+    CONTROL         "",ID_LAYTAN1,"Button",BS_AUTORADIOBUTTON,88,36,8,10
+    CONTROL         "",ID_LAYLIN2,"Button",BS_AUTORADIOBUTTON | WS_GROUP,52,
+                    52,8,10
+    CONTROL         "",ID_LAYTAN2,"Button",BS_AUTORADIOBUTTON,88,52,8,10
+    CONTROL         "",ID_LAYLIN3,"Button",BS_AUTORADIOBUTTON | WS_GROUP,52,
+                    68,8,10
+    CONTROL         "",ID_LAYTAN3,"Button",BS_AUTORADIOBUTTON,88,68,8,10
+    GROUPBOX        "Fattore d'apprendimento",IDC_STATIC,116,8,98,76
+    LTEXT           "Valore",IDC_STATIC,124,35,24,8
+    EDITTEXT        ID_LEARNRATE,176,31,32,12,ES_AUTOHSCROLL
+    LTEXT           "Incremento",IDC_STATIC,124,51,39,8
+    EDITTEXT        ID_LRINC,176,47,32,12,ES_AUTOHSCROLL
+    LTEXT           "Decremento",IDC_STATIC,124,67,44,8
+    EDITTEXT        ID_LRDEC,176,63,32,12,ES_AUTOHSCROLL
+    GROUPBOX        "",IDC_STATIC,8,88,152,80
+    LTEXT           "Neuroni del primo strato (1..6)",IDC_STATIC,12,100,100,
+                    12
+    EDITTEXT        ID_COMPNUMBER,116,100,36,12,ES_RIGHT | ES_AUTOHSCROLL
+    LTEXT           "Coefficiente di momento",IDC_STATIC,12,132,100,12
+    EDITTEXT        ID_MOMENTUM,116,132,36,12,ES_AUTOHSCROLL
+    LTEXT           "Maggiorazione dell'errore",IDC_STATIC,12,148,100,8
+    EDITTEXT        ID_ERRATIO,116,148,36,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "&Default",ID_DEFPARM,168,100,42,16
+    DEFPUSHBUTTON   "OK",IDOK,168,124,42,16
+    PUSHBUTTON      "Annulla",IDCANCEL,168,148,42,16
+    LTEXT           "Neuroni dello strato nascosto",IDC_STATIC,12,116,100,12
+    EDITTEXT        ID_HIDDENS,116,116,36,12,ES_RIGHT | ES_AUTOHSCROLL
+END
+
+BACKCALCBOX DIALOG DISCARDABLE  50, 50, 167, 145
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Parametri run-time"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "",IDC_STATIC,8,2,151,62
+    LTEXT           "Errore obiettivo",IDC_STATIC,16,16,92,12
+    EDITTEXT        ID_ERRGOAL,116,13,36,12,ES_AUTOHSCROLL
+    LTEXT           "Coefficiente di momento",IDC_STATIC,16,32,92,12
+    EDITTEXT        ID_MOMENTUM,116,29,36,12,ES_AUTOHSCROLL
+    LTEXT           "Maggiorazione dell'errore",IDC_STATIC,16,48,92,12
+    EDITTEXT        ID_ERRATIO,116,45,36,12,ES_AUTOHSCROLL
+    GROUPBOX        "Fattore d'apprendimento",IDC_STATIC,8,69,98,68
+    LTEXT           "Valore",IDC_STATIC,16,89,24,8
+    EDITTEXT        ID_LEARNRATE,68,85,32,12,ES_AUTOHSCROLL
+    LTEXT           "Incremento",IDC_STATIC,16,105,39,8
+    EDITTEXT        ID_LRINC,68,101,32,12,ES_AUTOHSCROLL
+    LTEXT           "Decremento",IDC_STATIC,16,121,44,8
+    EDITTEXT        ID_LRDEC,68,117,32,12,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "&OK",IDOK,112,85,44,16,WS_GROUP
+    PUSHBUTTON      "&Annulla",IDCANCEL,112,109,44,16,WS_GROUP
+END
+
+BACKPAUSEBOX DIALOG DISCARDABLE  50, 50, 146, 93
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Network: attesa"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "&Registra",ID_STORE,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,12,8,40,10
+    CONTROL         "Registra e t&ermina",ID_STOREXIT,"Button",
+                    BS_AUTORADIOBUTTON,12,24,70,15
+    CONTROL         "Termina sen&za registrare",ID_QUIT,"Button",
+                    BS_AUTORADIOBUTTON,12,44,92,15
+    DEFPUSHBUTTON   "OK",IDOK,12,68,36,16,WS_GROUP
+    PUSHBUTTON      "Annulla",IDCANCEL,56,68,36,16
+    PUSHBUTTON      "Copia",ID_SAVEMETA,102,68,36,16
+END
+
+CATCHANGLEBOX DIALOG DISCARDABLE  0, 0, 151, 185
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Angoli di presa"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "",IDC_STATIC,8,4,87,171,WS_GROUP
+    LTEXT           "Numero",IDC_STATIC,15,12,32,11
+    LTEXT           "Gradi",IDC_STATIC,53,12,30,11
+    CONTROL         "  2",ID_CATCHNO,"Button",BS_AUTORADIOBUTTON | 
+                    WS_TABSTOP,15,28,24,15
+    CONTROL         "  3",ID_CATCHNO2,"Button",BS_AUTORADIOBUTTON,15,44,24,
+                    15
+    CONTROL         "  4",ID_CATCHNO3,"Button",BS_AUTORADIOBUTTON,15,60,24,
+                    15
+    CONTROL         "  5",ID_CATCHNO4,"Button",BS_AUTORADIOBUTTON,15,76,24,
+                    15
+    CONTROL         "  6",ID_CATCHNO5,"Button",BS_AUTORADIOBUTTON,15,92,24,
+                    15
+    CONTROL         "  7",ID_CATCHNO6,"Button",BS_AUTORADIOBUTTON,15,108,24,
+                    15
+    CONTROL         "  8",ID_CATCHNO7,"Button",BS_AUTORADIOBUTTON,15,124,24,
+                    15
+    CONTROL         "  9",ID_CATCHNO8,"Button",BS_AUTORADIOBUTTON,15,140,24,
+                    15
+    CONTROL         " 10",ID_CATCHNO9,"Button",BS_AUTORADIOBUTTON,15,156,24,
+                    15
+    EDITTEXT        ID_CATCHANGLE,51,28,34,13,ES_AUTOHSCROLL | WS_GROUP
+    EDITTEXT        ID_CATCHANGLE2,51,44,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE3,51,60,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE4,51,76,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE5,51,92,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE6,51,108,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE7,51,124,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE8,51,140,34,13,ES_AUTOHSCROLL
+    EDITTEXT        ID_CATCHANGLE9,51,156,34,13,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "&OK",IDOK,100,8,44,16,WS_GROUP
+    PUSHBUTTON      "A&nnulla",IDCANCEL,100,32,44,16
+    PUSHBUTTON      "S&pazia",ID_SPACEQ,100,68,44,16
+    PUSHBUTTON      "De&fault",ID_DEFAULT,100,92,44,16
+END
+
+PATOPTBOX DIALOG DISCARDABLE  0, 0, 158, 193
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Opzioni generali"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "Conferma",IDC_STATIC,8,4,144,48,WS_GROUP
+    CONTROL         "Superamento del nero",ID_ASKOVERTONE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,16,20,108,9
+    CONTROL         "Superamento dei confini",ID_ASKOVERBOUND,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,16,33,108,10
+    GROUPBOX        "Rete neurale",IDC_STATIC,8,108,144,48
+    LTEXT           "Incidenza della densità (%)",IDC_STATIC,16,68,92,9
+    EDITTEXT        ID_DENSITYRATIO,120,68,24,11,ES_AUTOHSCROLL
+    LTEXT           "Numero degli invarianti (1..7)",IDC_STATIC,16,121,100,9
+    EDITTEXT        ID_COMPNUMBER,120,121,24,11,ES_AUTOHSCROLL
+    LTEXT           "Prove nel calcolo d'errore",IDC_STATIC,16,137,100,9
+    EDITTEXT        ID_TRYNUMBER,120,137,24,11,ES_AUTOHSCROLL
+    PUSHBUTTON      "RECNET.INI",ID_NEWINI,8,164,52,16
+    DEFPUSHBUTTON   "OK",IDOK,112,164,36,16,WS_GROUP
+    PUSHBUTTON      "Annulla",IDCANCEL,68,164,36,16
+    GROUPBOX        "Immagini",IDC_STATIC,8,56,144,48
+    LTEXT           "Soglia di luminosità (0..255)",IDC_STATIC,16,84,92,9
+    EDITTEXT        ID_THRESHOLD2,120,84,24,11,ES_AUTOHSCROLL
+END
+
+SETMETRICBOX DIALOG DISCARDABLE  20, 33, 150, 142
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Definizioni metriche"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "Calibrazione",IDC_STATIC,8,8,132,100
+    LTEXT           "X origine =",IDC_STATIC,16,20,40,8
+    EDITTEXT        ID_XORG,64,20,48,12,ES_AUTOHSCROLL
+    LTEXT           "Y origine =",IDC_STATIC,16,37,40,8
+    EDITTEXT        ID_YORG,64,36,48,12,ES_AUTOHSCROLL
+    LTEXT           "Lunghezza X (mm) =",IDC_STATIC,16,56,68,8
+    EDITTEXT        ID_XLEN,84,56,48,12,ES_AUTOHSCROLL
+    LTEXT           "Lunghezza Y (mm) =",IDC_STATIC,16,72,68,8
+    EDITTEXT        ID_YLEN,84,72,48,12,ES_AUTOHSCROLL
+    LTEXT           "Deviazione ang. =",IDC_STATIC,16,88,68,8
+    EDITTEXT        ID_GAMMA,84,88,48,12,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "&Annulla",IDCANCEL,84,116,40,16,WS_GROUP
+    DEFPUSHBUTTON   "&Ok",IDOK,20,116,40,16,WS_GROUP
+END
+
+GETMETRICBOX DIALOG DISCARDABLE  20, 33, 199, 125
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Informazioni metriche"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "X baricentro =",IDC_STATIC,15,20,52,8
+    LTEXT           "",ID_METBX,63,20,44,8
+    LTEXT           "Y baricentro =",IDC_STATIC,15,34,52,8
+    LTEXT           "",ID_METBY,63,32,44,8
+    LTEXT           "Angolo asse principale =",IDC_STATIC,15,48,84,8
+    LTEXT           "",ID_TETA,103,48,36,8
+    LTEXT           "",ID_CATCHDIR,16,64,104,8
+    LTEXT           "Punto",IDC_STATIC,16,80,20,10
+    COMBOBOX        ID_SELCP,16,93,32,48,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    RTEXT           "X",IDC_STATIC,64,80,20,10
+    RTEXT           "Y",IDC_STATIC,96,80,20,10
+    RTEXT           "",ID_REALX,60,94,26,10
+    RTEXT           "",ID_REALY,92,94,26,10
+    DEFPUSHBUTTON   "&Ok",IDOK,152,12,40,16,WS_GROUP
+    GROUPBOX        "Componente",IDC_STATIC,8,8,136,108
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+REC_ICON                ICON    DISCARDABLE     "RECNET.ICO"
+ARR_ICON                ICON    DISCARDABLE     "ARRAY.ICO"
+BMP_ICON                ICON    DISCARDABLE     "BITMAP.ICO"
+CATCH_ICON              ICON    DISCARDABLE     "CATCHBOX.ICO"
+CALC_ICON               ICON    DISCARDABLE     "CALCULUS.ICO"
+RECK_ICON               ICON    DISCARDABLE     "RECKON.ICO"
+CALIB_ICON              ICON    DISCARDABLE     "RECALIB.ICO"
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""windows.h""\r\n"
+    "#undef APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""ver.h""\r\n"
+    "\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+BMP_STATCALC            BITMAP  DISCARDABLE     "STATCALC.BMP"
+#endif    // Italian (Italy) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
