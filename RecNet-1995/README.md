@@ -66,11 +66,13 @@ x>wid in RectSurround, copia di tkangle non inizializzato nel ramo VY di LoadSet
 e le coppie di ID duplicati in resource.h chiarite (in dialog diversi, nessun
 conflitto a runtime).
 
-Le 7 icone ICO e STATCALC.BMP sono ricostruite in modo deterministico e verificabili
-con lo script `resources.py` nella stessa cartella:
+Le 7 icone ICO 32x32 a 16 colori e STATCALC.BMP (48x24, grafico dell'errore) sono
+ricostruite in modo deterministico dallo script `resources.py` nella cartella del
+progetto C++ (i file binari non sono inclusi nella repository):
 
 ```bash
-python3 resources.py   # rigenera le ICO e la BMP nella cartella corrente
+cd cpp/Recnet-1.20-fix
+python3 resources.py   # rigenera le 7 ICO e STATCALC.BMP e ne verifica la struttura
 ```
 
 ## Crediti
