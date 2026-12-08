@@ -708,8 +708,8 @@ HBITMAP hbmpNew, hbmpOld ;
 	hdc=CreateDC("DIB",NULL,NULL,(LPBITMAPINFO) LpDibs(pmb1));
 	!!! Verificare la Sostituzione !!!
 	*/
-    /*	[fix 2026-12-08]	CreateBitmapIndirect restituisce un HBITMAP, non un
-    	HDC: il cast produceva un handle non valido. DC di memoria	*/
+    /*	[fix 2026-12-08]	CreateBitmapIndirect returns an HBITMAP, not an
+    	HDC: the cast produced an invalid handle. Memory DC	*/
     hdc=CreateCompatibleDC(NULL) ;
     if(hdc==NULL) {
     	UnloadBitmap(pmb1) ;

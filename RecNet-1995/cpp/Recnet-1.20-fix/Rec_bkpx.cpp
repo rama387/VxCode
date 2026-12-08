@@ -152,7 +152,7 @@ PATSET 	TempSet ;
         pLayer[1]->savewb(&(TempSet.pm[2])) ; }
 	if(LAYERS==2) {
 		AllocPatWB(&TempSet,pLayer[2]->sizewb(),3) ;
-        pLayer[2]->savewb(&(TempSet.pm[4])) ; }	/*	[fix 2026-12-08]	era pLayer[1]	*/
+        pLayer[2]->savewb(&(TempSet.pm[4])) ; }	/*	[fix 2026-12-08]	was pLayer[1]	*/
 		
 	SaveSet(&TempSet) ;
 	for(c=0;c<2*TempSet.bparm.layers;c++)
@@ -304,9 +304,9 @@ HCURSOR	hCur ;
 	repeat:
 	hCur=SetCursor(LoadCursor(NULL,IDC_WAIT)) ;
 	while(cur_try<max_try) {
-		/*	[fix 2026-12-08]	il reseed ad ogni tentativo replicava gli stessi
-			pesi di partenza fra tentativi nello stesso secondo:
-			l'inizializzazione unica resta prima del ciclo	*/
+		/*	[fix 2026-12-08]	reseding at every attempt replicated the same
+			starting weights across attempts in the same second:
+			the single initialization stays before the loop	*/
 		pLayer[0]->random() ;
 		pLayer[0]->transfer(mxOut[0],mxInput) ;
 		if(LAYERS>=1) {

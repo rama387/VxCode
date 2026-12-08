@@ -889,7 +889,7 @@ static PTRSET	pSet ;
         		isFileValid=TRUE ;  
 				pSet->images        	= pstvy.images ;
 				pSet->tknum	        	= pstvy.tknum ;
-				memcpy(&(pSet->tkangle[0]),&(pstvy.tkangle[0]),AG*sizeof(float)) ;			/*	[fix 2026-12-08]	era pstvx	*/
+				memcpy(&(pSet->tkangle[0]),&(pstvy.tkangle[0]),AG*sizeof(float)) ;			/*	[fix 2026-12-08]	was pstvx	*/
 				//	Impedisce il caricamento delle matrici	
 				pSet->isWBMatrix    	= FALSE ;
 				//	Consegue dal precedente

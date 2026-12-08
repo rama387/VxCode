@@ -1,6 +1,7 @@
 # VxCode
 
-Codice storico e ricostruzioni di Vincenzo Cusolito.
+Historic code and reconstructions by Vincenzo Cusolito.
 
-- **RecNet-1995/** - software della tesi 1995 (visione artificiale + reti neurali):
-  port Python/NumPy del motore e progetto C++ 1.20-fix con correzioni documentate.
+- **RecNet-1995/** - 1995 thesis software (machine vision + neural networks):
+  Python/NumPy porting of the engine and the corrected 1.20-fix C++ project with
+  documented fixes.

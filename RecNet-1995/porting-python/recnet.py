@@ -1,62 +1,62 @@
 # -*- coding: utf-8 -*-
 """
-RecNet 1995 - Porting Python del motore
-======================================
+RecNet 1995 - Python porting of the engine
+==========================================
 
-Porting fedele del motore di RecNet 1.2 ("Recognition Network"), il software
-della tesi di laurea "Analisi di immagini in linea per riconoscimento e
-presa di componenti meccanici con presentazione casuale" (Vincenzo
-Cusolito, Padova, A.A. 1994-1995).
+Faithful porting of the RecNet 1.2 ("Recognition Network") engine, the software
+of the graduation thesis "Analisi di immagini in linea per riconoscimento e
+presa di componenti meccanici con presentazione casuale" (Vincenzo Cusolito,
+Padua, academic year 1994-1995).
 
-Cosa e' portato:
-  * sagome binarie 64x64 di componenti piane e rotazione a vicino piu'
-    prossimo (il corrispettivo di GeomOpArray senza la diffusione
-    anti-sforatura);
-  * momenti centrali e sette invarianti di Hu (CalculateMoments in rec_math.cpp),
-    in entrambe le versioni: la phi5 corretta e quella del 1995 (con il bug);
-  * l'angolo dell'asse principale con la formula della tesi
-    (atan2(mu21+mu03, mu30+mu12), scelta deliberata per rompere la simmetria
-    di basso ordine sulle figure speculari) e la formula standard;
-  * la rete 6-8-3 di Rec_bkpx: strato nascosto tansig, uscita lineare,
-    inizializzazione Nguyen-Widrow, backpropagation con momento in cui il
-    passo e' scalato di (1-mc) come nell'originale (learnbpm: lr effettivo
-    5e-4 con momento 0.95), tasso di apprendimento adattivo x1.05/x0.7 con
-    azzeramento del momento sul peggioramento (regola del "10x" del 1995);
-  * la scansione radiale dei punti di presa (TransCatchPoints) e la
-    conversione pixel-millimetri.
+What is ported:
+  * 64x64 binary silhouettes of planar parts and nearest-neighbour rotation
+    (the counterpart of GeomOpArray without the anti-clipping spread);
+  * central moments and Hu's seven invariants (CalculateMoments in
+    rec_math.cpp), in both versions: the correct phi5 and the 1995 one
+    (with the bug);
+  * the principal-axis angle with the thesis formula
+    (atan2(mu21+mu03, mu30+mu12), a deliberate choice to break the
+    low-order symmetry on mirrored figures) and the standard formula;
+  * the 6-8-3 network of Rec_bkpx: tansig hidden layer, linear output,
+    Nguyen-Widrow initialization, back-propagation with momentum in which
+    the step is scaled by (1-mc) as in the original (learnbpm: effective
+    lr 5e-4 with momentum 0.95), adaptive learning rate x1.05/x0.7 with
+    momentum reset on worsening (the 1995 "10x" rule);
+  * the radial scanning of the grip points (TransCatchPoints) and the
+    pixel-to-millimetre conversion.
 
-Differenze dichiarate rispetto al 1995:
-  * phi5 di Hu e' corretta (il bug di trascrizione del 1995, che calcolava
-    pow(3*x,2)=9x^2 e sottraeva y^2 fuori dal prodotto, e' riproducibile
-    con bug_phi5=True);
-  * gli ingressi della rete sono standardizzati (z-score sul pattern set):
-    nel 1995 gli invarianti entravano scalati com'erano;
-  * il ciclo di addestramento ripristina i pesi sul peggioramento:
-    il 1995 si limitava ad abbassare il tasso, senza ripristino.
+Declared differences from 1995:
+  * Hu's phi5 is correct (the 1995 transcription bug, which computed
+    pow(3*x,2)=9x^2 and subtracted y^2 outside the product, is reproducible
+    with bug_phi5=True);
+  * the network inputs are standardized (z-score over the pattern set):
+    in 1995 the invariants entered scaled as they were;
+  * the training loop restores the weights on worsening: 1995 only
+    lowered the rate, without restoring.
 
-Solo dipendenza: numpy.
+Only dependency: numpy.
 """
 
 import math
 import numpy as np
 
-N = 64                 # lato dell'immagine (l'originale: 256, ARRSIDE)
+N = 64                 # image side (the original: 256, ARRSIDE)
 CY = (N - 1) / 2.0
 
-CLASSES = ["Staffa L", "Flangia", "Piatto"]
+CLASSES = ["L bracket", "Flange", "Plate"]
 
-# parametri del recnet.ini del 1995
+# parameters from the 1995 recnet.ini
 LR, MC = 0.01, 0.95
-ERR_GOAL_MME = 0.01     # obiettivo: errore quadratico medio per uscita
+ERR_GOAL_MME = 0.01     # goal: mean squared error per output
 HIDDEN = 8
 
 
 # --------------------------------------------------------------------------
-# Silhouettes e rotazione
+# Silhouettes and rotation
 # --------------------------------------------------------------------------
 
 def shape_L():
-    """La staffa ad L."""
+    """The L bracket."""
     a = np.zeros((N, N), dtype=np.int8)
     a[14:50, 24:34] = 1
     a[40:50, 24:50] = 1
@@ -64,7 +64,7 @@ def shape_L():
 
 
 def shape_flange():
-    """La flangia: disco con foro centrale."""
+    """The flange: disc with a central hole."""
     a = np.zeros((N, N), dtype=np.int8)
     yy, xx = np.mgrid[0:N, 0:N]
     r2 = (xx - CY) ** 2 + (yy - CY) ** 2
@@ -73,7 +73,7 @@ def shape_flange():
 
 
 def shape_plate():
-    """Il piatto rettangolare."""
+    """The rectangular plate."""
     a = np.zeros((N, N), dtype=np.int8)
     a[22:42, 18:46] = 1
     return a
@@ -83,7 +83,7 @@ MAKERS = [shape_L, shape_flange, shape_plate]
 
 
 def rotate(img, deg):
-    """Rotazione a vicino piu' prossimo attorno al centro."""
+    """Nearest-neighbour rotation around the centre."""
     t = math.radians(deg)
     ct, st = math.cos(t), math.sin(t)
     out = np.zeros_like(img)
@@ -98,17 +98,17 @@ def rotate(img, deg):
 
 
 # --------------------------------------------------------------------------
-# Momenti e invarianti di Hu (rec_math.cpp, CalculateMoments)
+# Moments and Hu invariants (rec_math.cpp, CalculateMoments)
 # --------------------------------------------------------------------------
 
 def hu_invariants(img, bug_phi5=False):
-    """Ritorna (feat[6], phi[7], momenti dict, (cx,cy), (teta_tesi, teta_std)).
+    """Returns (feat[6], phi[7], moments dict, (cx,cy), (theta_thesis, theta_std)).
 
-    Convenzione cartesiana: y cresce verso l'alto (come nel port Excel).
-    feat = [phi1..phi6]: i sei invarianti che nel 1995 entravano nel primo
-    strato (BACKSTRUCTBOX: "Neuroni del primo strato (1..6)"; phi7 serviva
-    solo al test di specularita', PrepComp ne usava il segno).
-    bug_phi5=True riproduce la formula del 1995.
+    Cartesian convention: y grows upwards (as in the Excel porting).
+    feat = [phi1..phi6]: the six invariants that in 1995 fed the first layer
+    (BACKSTRUCTBOX: "Neuroni del primo strato (1..6)"; phi7 was only used for
+    the mirror test, PrepComp used its sign).
+    bug_phi5=True reproduces the 1995 formula.
     """
     ys, xs = np.nonzero(img)
     y = (N - 1) - ys.astype(float)
@@ -137,7 +137,7 @@ def hu_invariants(img, bug_phi5=False):
     B = (3 * h21 - h03) * (h21 + h03)
     X, Y = (h30 + h12), (h21 + h03)
     if bug_phi5:
-        # il bug del 1995: pow(3*x,2)=9x^2 e -y^2 fuori dal prodotto
+        # the 1995 bug: pow(3*x,2)=9x^2 and -y^2 outside the product
         phi[5] = A + B * (3 * X) ** 2 - Y ** 2
     else:
         phi[5] = A + B * (3 * X ** 2 - Y ** 2)
@@ -146,20 +146,20 @@ def hu_invariants(img, bug_phi5=False):
     phi[7] = (3 * h21 - h03) * (h30 + h12) * ((h30 + h12) ** 2 - 3 * (h21 + h03) ** 2) \
         - (h30 - 3 * h12) * (h21 + h03) * (3 * (h30 + h12) ** 2 - (h21 + h03) ** 2)
 
-    teta_tesi = math.degrees(math.atan2(h21 + h03, h30 + h12))
-    teta_std = 0.5 * math.degrees(math.atan2(2 * h11, h20 - h02))
+    theta_thesis = math.degrees(math.atan2(h21 + h03, h30 + h12))
+    theta_std = 0.5 * math.degrees(math.atan2(2 * h11, h20 - h02))
     feats = [phi[1], phi[2], phi[3], phi[4], phi[5], phi[6]]
-    return feats, phi, mu, (cx, cy), (teta_tesi, teta_std)
+    return feats, phi, mu, (cx, cy), (theta_thesis, theta_std)
 
 
 def mirrored(img):
-    """True se la figura e' speculare (segno di phi7, come PrepComp)."""
+    """True if the figure is mirrored (sign of phi7, like PrepComp)."""
     _, phi, _, _, _ = hu_invariants(img)
     return phi[7] < 0
 
 
 # --------------------------------------------------------------------------
-# La rete (Rec_bkpx.cpp): 6 -> 8 -> 3, tansig + lineare
+# The network (Rec_bkpx.cpp): 6 -> 8 -> 3, tansig + linear
 # --------------------------------------------------------------------------
 
 def tansig(v):
@@ -168,8 +168,8 @@ def tansig(v):
 
 
 class TNet:
-    """Rete fedele a Rec_bkpx: learnbpm con passo scalato (1-mc),
-    Nguyen-Widrow sullo strato sigmoide, uscita lineare."""
+    """Network faithful to Rec_bkpx: learnbpm with (1-mc)-scaled step,
+    Nguyen-Widrow on the sigmoid layer, linear output."""
 
     def __init__(self, n_in=6, n_hid=HIDDEN, n_out=3, seed=1):
         rng = np.random.default_rng(seed)
@@ -180,7 +180,7 @@ class TNet:
         norms[norms == 0] = 1.0
         self.W1 = beta * self.W1 / norms
         self.b1 = beta * np.sign(self.b1) / np.sqrt(n_in)
-        self.W2 = rng.uniform(-0.5, 0.5, (n_out, n_hid))   # lineare: 0.5
+        self.W2 = rng.uniform(-0.5, 0.5, (n_out, n_hid))   # linear: 0.5
         self.b2 = rng.uniform(-0.5, 0.5, (n_out, 1))
 
     def forward(self, X):
@@ -195,20 +195,20 @@ class TNet:
 
     def train(self, X, Y, lr=LR, mc=MC, goal_mme=ERR_GOAL_MME,
               max_epoch=50000, seed_label=""):
-        """Backpropagation con momento (1-mc)*lr*grad + mc*delta_prev e lr adattivo.
-        Ritorna (curve, epoche_alla_meta, mme_finale, accuratezza)."""
+        """Back-propagation with momentum (1-mc)*lr*grad + mc*delta_prev and adaptive lr.
+        Returns (curve, epochs_to_goal, final_mme, accuracy)."""
         n, q = X.shape[0], Y.shape[1]
         goal_sse = goal_mme * n * q
         dW1 = np.zeros_like(self.W1); db1 = np.zeros_like(self.b1)
         dW2 = np.zeros_like(self.W2); db2 = np.zeros_like(self.b2)
         lrmin, lrmax = 1e-5, 10.0
         prev = self.sse(X, Y)
-        err_max = prev * 10                 # la regola del "10x" del 1995
+        err_max = prev * 10                 # the 1995 "10x" rule
         curve = [(0, prev / (n * q))]
         epochs_to_goal = None
         for ep in range(1, max_epoch + 1):
             A1, A2 = self.forward(X)
-            E = Y.T - A2                    # target - uscita
+            E = Y.T - A2                    # target - output
             D2 = E
             D1 = (1 - A1 ** 2) * (self.W2.T @ D2)
             dW1n = (1 - mc) * lr * (D1 @ X) / n + mc * dW1
@@ -217,15 +217,15 @@ class TNet:
             db2n = (1 - mc) * lr * (D2 @ np.ones((n, 1))) / n + mc * db2
             W1n, b1n = self.W1 + dW1n, self.b1 + db1n
             W2n, b2n = self.W2 + dW2n, self.b2 + db2n
-            # sse con i pesi candidati
+            # sse with the candidate weights
             A1n = tansig(W1n @ X.T + b1n)
             A2n = W2n @ A1n + b2n
             new = float(np.sum((A2n - Y.T) ** 2))
             if new > prev or new > err_max:
-                lr = max(lrmin, lr * 0.7)          # abbassa il tasso
+                lr = max(lrmin, lr * 0.7)          # lower the rate
                 dW1 = np.zeros_like(self.W1); db1 = np.zeros_like(self.b1)
                 dW2 = np.zeros_like(self.W2); db2 = np.zeros_like(self.b2)
-                new = prev                          # e ripristina i pesi
+                new = prev                          # and restore the weights
             else:
                 lr = min(lrmax, lr * 1.05)
                 self.W1, self.b1, self.W2, self.b2 = W1n, b1n, W2n, b2n
@@ -242,18 +242,18 @@ class TNet:
         return curve, epochs_to_goal, prev / (n * q), acc
 
     def classify(self, z):
-        """z: ingressi standardizzati (6,) -> (indice_classe, uscite)."""
+        """z: standardized inputs (6,) -> (class_index, outputs)."""
         _, A2 = self.forward(z.reshape(1, -1))
         out = A2.flatten()
         return int(np.argmax(out)), out
 
 
 # --------------------------------------------------------------------------
-# Pattern set (il .PST del 1995)
+# Pattern set (the 1995 .PST)
 # --------------------------------------------------------------------------
 
 def build_pattern_set(bug_phi5=False, angles=None):
-    """3 classi x 12 rotazioni: ritorna (X (n,6), Y (n,3), meta)."""
+    """3 classes x 12 rotations: returns (X (n,6), Y (n,3), meta)."""
     angles = angles if angles is not None else list(range(0, 360, 30))
     feats, targets, meta = [], [], []
     for ci, mk in enumerate(MAKERS):
@@ -277,11 +277,11 @@ def standardize(X):
 
 
 # --------------------------------------------------------------------------
-# Punti di presa (TransCatchPoints + PixelToMetric)
+# Grip points (TransCatchPoints + PixelToMetric)
 # --------------------------------------------------------------------------
 
 def ray_reach(img, cx, cy, deg):
-    """Distanza dal baricentro all'ultimo pixel del pezzo lungo il raggio."""
+    """Distance from the centroid to the last part pixel along the ray."""
     a = math.radians(deg)
     ct, st = math.cos(a), math.sin(a)
     for t in range(1, 64):
@@ -296,8 +296,8 @@ def ray_reach(img, cx, cy, deg):
 
 def grip_points(img, teta, cx, cy, fingers=3, finger_angle=120.0,
                 xorg=0.0, yorg=0.0, scale=0.5):
-    """Le prese a 'fingers' dita disposte a 'finger_angle' gradi
-    (l'EndEffector del recnet.ini: 3 dita, 120 gradi)."""
+    """The grips of a 'fingers'-finger hand spaced 'finger_angle' degrees apart
+    (the EndEffector of recnet.ini: 3 fingers, 120 degrees)."""
     pts = []
     for k in range(fingers):
         d = teta + k * finger_angle
@@ -315,30 +315,30 @@ def grip_points(img, teta, cx, cy, fingers=3, finger_angle=120.0,
 # --------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    print("RecNet 1995 - porting Python del motore")
-    print("Pattern set: 3 classi x 12 rotazioni (0..330 gradi)\n")
+    print("RecNet 1995 - Python porting of the engine")
+    print("Pattern set: 3 classes x 12 rotations (0..330 degrees)\n")
 
     X, Y, meta = build_pattern_set(bug_phi5=False)
     Xz, mean, std = standardize(X)
 
     net = TNet(seed=11)
     curve, ep_goal, mme, acc = net.train(Xz, Y)
-    print("Addestramento: epoche all'obiettivo (MME <= %.2f): %s | MME finale %.6f | accuratezza %.0f%%"
+    print("Training: epochs to goal (MME <= %.2f): %s | final MME %.6f | accuracy %.0f%%"
           % (ERR_GOAL_MME, ep_goal, mme, acc * 100))
 
-    demo = rotate(shape_L(), 17)          # staffa a 17 gradi: generalizza
+    demo = rotate(shape_L(), 17)          # L bracket at 17 degrees: generalizes
     feats, phi, mu, (cx, cy), (teta, teta_std) = hu_invariants(demo)
     z = (np.array(feats) - mean) / std
     ci, out = net.classify(z)
-    print("\nDemo: staffa L ruotata di 17 gradi")
-    print("  classe riconosciuta: %s (uscite: %s)" % (CLASSES[ci], np.round(out, 3)))
-    print("  specchiata: %s (segno di phi7)" % ("si" if mirrored(demo) else "no"))
-    print("  asse principale (formula tesi): %.1f gradi | standard: %.1f" % (teta, teta_std))
+    print("\nDemo: L bracket rotated by 17 degrees")
+    print("  recognized class: %s (outputs: %s)" % (CLASSES[ci], np.round(out, 3)))
+    print("  mirrored: %s (sign of phi7)" % ("yes" if mirrored(demo) else "no"))
+    print("  principal axis (thesis formula): %.1f degrees | standard: %.1f" % (teta, teta_std))
 
     pts = grip_points(demo, teta, cx, cy)
-    print("\nPunti di presa (3 dita a 120 gradi, scala 0.5 mm/px):")
+    print("\nGrip points (3 fingers at 120 degrees, 0.5 mm/px scale):")
     for p in pts:
-        print("  dito %d: direzione %.1f gradi, raggio %d px, "
+        print("  finger %d: direction %.1f degrees, reach %d px, "
               "(%.1f, %.1f) px -> (%.1f, %.1f) mm"
               % (p["k"], p["dir"], p["reach"], p["x_px"], p["y_px"],
                  p["x_mm"], p["y_mm"]))

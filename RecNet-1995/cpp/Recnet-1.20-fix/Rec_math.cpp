@@ -158,8 +158,8 @@ double	lum, pot ;
 
 	pIm->phi[3] = pow((mms[3][0]+mms[1][2]),2)+pow((mms[2][1]+mms[0][3]),2) ;
 
-	/*	[fix 2026-12-08]	pHI5: pow(3*x,2) valeva 9*x^2 e la sottrazione
-		di y^2 avveniva fuori dal prodotto (vedi FIXES.md)	*/
+	/*	[fix 2026-12-08]	pHI5: pow(3*x,2) was 9*x^2 and the subtraction
+		of y^2 happened outside the product (see FIXES.md)	*/
 	pIm->phi[4] = (mms[3][0]-3*mms[1][2])*(mms[3][0]+mms[1][2])*(pow((mms[3][0]+mms[1][2]),2)-3*pow((mms[2][1]+mms[0][3]),2))+
        (3*mms[2][1]-mms[0][3])*(mms[2][1]+mms[0][3])*(3*pow((mms[3][0]+mms[1][2]),2)-pow((mms[2][1]+mms[0][3]),2)) ;
 
@@ -746,7 +746,7 @@ BYTE	THRS ;
 	y = hei ;
 	do { ptr = head+y*Width+x ;
 		 x-- ; 								
-    } while ((x>wid)&&(*ptr>THRS)) ;	/*	[fix 2026-12-08]	era x>hei	*/
+    } while ((x>wid)&&(*ptr>THRS)) ;	/*	[fix 2026-12-08]	was x>hei	*/
     pIm->rose.E = x-wid ;
     
     /*	sostituisce l'array

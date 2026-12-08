@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Ricostruzione delle risorse grafiche RecNet in formato d'epoca:
-ICO 32x32 a 16 colori (BITMAPINFOHEADER 4bpp + maschera AND) e BMP 4bpp."""
+"""Rebuild of the RecNet graphic resources in period format:
+32x32, 16-color ICO (BITMAPINFOHEADER 4bpp + AND mask) and 4bpp BMP."""
 import struct, os
 
-OUT = "."  # rigenera le risorse nella cartella corrente
+OUT = "."  # regenerates the resources in the current folder
 
-# Palette VGA a 16 colori
+# 16-color VGA palette
 PAL = [(0,0,0),(128,0,0),(0,128,0),(128,128,0),(0,0,128),(128,0,128),
        (0,128,128),(192,192,192),(128,128,128),(255,0,0),(0,255,0),
        (255,255,0),(0,0,255),(255,0,255),(0,255,255),(255,255,255)]
-# mappa caratteri -> indice palette (usata solo per debug, disegno a primitive)
+# character -> palette index map (used for debug only, drawn with primitives)
 W, H = 32, 32
 
 class Canvas:
     def __init__(self):
-        self.px = [[None]*W for _ in range(H)]  # None = trasparente
+        self.px = [[None]*W for _ in range(H)]  # None = transparent
     def set(self, x, y, c):
         if 0 <= x < W and 0 <= y < H:
             self.px[y][x] = c
@@ -42,8 +42,8 @@ class Canvas:
         for y in range(H):
             for x in range(W):
                 dx, dy = (x-cx)/rx, (y-cy)/ry
-            # riscritto sotto (evita sostituzione durante il ciclo)
-        # algoritmo parametrico
+            # rewritten below (avoids replacing during the loop)
+        # parametric algorithm
         import math
         t = 0.0
         prev = None
@@ -70,22 +70,22 @@ class Canvas:
                 elif outline is not None and d2 <= (r+1)**2:
                     self.set(x, y, outline)
 
-def recnet_icon():  # occhio
+def recnet_icon():  # eye
     c = Canvas()
-    # palpebra
-    c.ellipse_fill(16, 15, 13, 7, 15, outline=0)   # bianco con contorno nero
-    c.circle_fill(16, 15, 4, 12, outline=0)        # iride blu
-    c.circle_fill(16, 15, 2, 0)                    # pupilla nera
-    # ciglia / raggio di luce
+    # eyelid
+    c.ellipse_fill(16, 15, 13, 7, 15, outline=0)   # white with black outline
+    c.circle_fill(16, 15, 4, 12, outline=0)        # blue iris
+    c.circle_fill(16, 15, 2, 0)                    # black pupil
+    # lashes / light ray
     c.line(16, 4, 16, 0, 11, thick=1)
     c.line(5, 9, 2, 6, 11)
     c.line(27, 9, 30, 6, 11)
     return c
 
-def array_icon():  # griglia di pixel
+def array_icon():  # pixel grid
     c = Canvas()
-    c.rect(2, 2, 29, 29, 0)                        # cornice nera
-    c.rect(3, 3, 28, 28, 7, fill=True)             # fondo argento
+    c.rect(2, 2, 29, 29, 0)                        # black frame
+    c.rect(3, 3, 28, 28, 7, fill=True)             # silver background
     for gy in range(4):
         for gx in range(4):
             x0, y0 = 5+gx*6, 5+gy*6
@@ -93,18 +93,18 @@ def array_icon():  # griglia di pixel
             c.rect(x0, y0, x0+3, y0+3, col, fill=True)
     return c
 
-def bitmap_icon():  # cornice con paesaggio
+def bitmap_icon():  # frame with landscape
     c = Canvas()
-    c.rect(1, 3, 30, 28, 0)                        # cornice nera
-    c.rect(3, 5, 28, 26, 14, fill=True)            # cielo ciano
-    c.rect(3, 18, 28, 26, 10, fill=True)           # prato verde
-    c.circle_fill(24, 10, 3, 11)                   # sole giallo
-    c.line(6, 18, 11, 13, 2)                       # montagna verde scuro
+    c.rect(1, 3, 30, 28, 0)                        # black frame
+    c.rect(3, 5, 28, 26, 14, fill=True)            # cyan sky
+    c.rect(3, 18, 28, 26, 10, fill=True)           # green meadow
+    c.circle_fill(24, 10, 3, 11)                   # yellow sun
+    c.line(6, 18, 11, 13, 2)                       # dark green mountain
     c.line(11, 13, 16, 18, 2)
-    c.rect(29, 5, 30, 26, 8)                       # bordo grigio destro
+    c.rect(29, 5, 30, 26, 8)                       # grey right border
     return c
 
-def catchbox_icon():  # gripper a tre dita a 120 gradi
+def catchbox_icon():  # three-finger gripper at 120 degrees
     import math
     c = Canvas()
     cx, cy = 16, 16
@@ -114,34 +114,34 @@ def catchbox_icon():  # gripper a tre dita a 120 gradi
         y1 = int(round(cy - 5*math.sin(a)))
         x2 = int(round(cx + 13*math.cos(a)))
         y2 = int(round(cy - 13*math.sin(a)))
-        c.line(x1, y1, x2, y2, 6, thick=2)         # braccio teal
-        c.rect(x2-1, y2-1, x2+2, y2+2, 9, fill=True)  # tip rosso
-    c.circle_fill(cx, cy, 3, 8, outline=0)         # mozzo
+        c.line(x1, y1, x2, y2, 6, thick=2)         # teal arm
+        c.rect(x2-1, y2-1, x2+2, y2+2, 9, fill=True)  # red tip
+    c.circle_fill(cx, cy, 3, 8, outline=0)         # hub
     return c
 
-def calculus_icon():  # calcolatrice
+def calculus_icon():  # pocket calculator
     c = Canvas()
-    c.rect(4, 1, 27, 30, 0)                        # corpo nero
-    c.rect(6, 3, 25, 8, 10, fill=True)             # display lime
+    c.rect(4, 1, 27, 30, 0)                        # black body
+    c.rect(6, 3, 25, 8, 10, fill=True)             # lime display
     c.rect(6, 3, 25, 8, 2)
     for gy in range(3):
         for gx in range(3):
             x0, y0 = 6+gx*7, 11+gy*6
-            c.rect(x0, y0, x0+5, y0+4, 11, fill=True)  # tasti gialli
-    c.rect(20, 23, 25, 28, 9, fill=True)            # tasto rosso
+            c.rect(x0, y0, x0+5, y0+4, 11, fill=True)  # yellow keys
+    c.rect(20, 23, 25, 28, 9, fill=True)            # red key
     return c
 
-def reckon_icon():  # lente d'ingrandimento
+def reckon_icon():  # magnifying lens
     c = Canvas()
-    c.circle_fill(12, 12, 8, 14, outline=4)         # lente ciano, cerchio navy
-    c.line(18, 18, 28, 28, 4, thick=2)              # manico
-    c.line(19, 18, 28, 27, 15)                      # riflesso
+    c.circle_fill(12, 12, 8, 14, outline=4)         # cyan lens, navy circle
+    c.line(18, 18, 28, 28, 4, thick=2)              # handle
+    c.line(19, 18, 28, 27, 15)                      # glint
     return c
 
-def recalib_icon():  # mirino di calibrazione
+def recalib_icon():  # calibration reticle
     c = Canvas()
-    c.circle_fill(16, 16, 10, 15, outline=9)        # cerchio rosso su bianco? no: solo anello
-    # ripristina trasparenza interna: ridisegno l'anello solo
+    c.circle_fill(16, 16, 10, 15, outline=9)        # red circle on white? no: ring only
+    # restore inner transparency: redraw the ring only
     c2 = Canvas()
     import math
     for y in range(H):
@@ -154,22 +154,22 @@ def recalib_icon():  # mirino di calibrazione
     c2.circle_fill(16, 16, 2, 0)
     return c
 
-def statcalc_bmp_pixels():  # grafico dell'errore 48x24
+def statcalc_bmp_pixels():  # 48x24 error plot
     import math
     w, h = 48, 24
-    px = [[0]*w for _ in range(h)]                  # fondo nero
-    for y in range(2, 21): px[y][4] = 7             # asse Y bianco
-    for x in range(4, 45): px[20][x] = 7            # asse X bianco
-    for i in range(40):                             # curva dell'errore
+    px = [[0]*w for _ in range(h)]                  # black background
+    for y in range(2, 21): px[y][4] = 7             # white Y axis
+    for x in range(4, 45): px[20][x] = 7            # white X axis
+    for i in range(40):                             # error curve
         x = 5 + i
         t = i / 39.0
-        y = int(round(3 + 15*(1 - math.exp(-4.5*t))))  # dal 3 scende verso il 18
+        y = int(round(3 + 15*(1 - math.exp(-4.5*t))))  # from 3 it descends towards 18
         y = min(y, 19)
         px[y][x] = 9
-        if y+1 <= 19: px[y+1][x] = 12               # ombra blu sotto la curva
+        if y+1 <= 19: px[y+1][x] = 12               # blue shadow below the curve
     return px, w, h
 
-def pack4(row):  # riga di indici -> bytes 4bpp (low nibble = pixel pari)
+def pack4(row):  # row of indices -> 4bpp bytes (low nibble = even pixel)
     out = bytearray()
     for i in range(0, len(row), 2):
         hi = row[i] if row[i] is not None else 0
@@ -187,7 +187,7 @@ def write_ico(name, canvas):
         for x in range(W):
             if canvas.px[y][x] is None:
                 abits |= (0x8000 >> x) if x < 16 else 0
-        # 32 bit per riga (maschera 1bpp)
+        # 32 bits per row (1bpp mask)
         and_row = 0
         for x in range(W):
             if canvas.px[y][x] is None:
@@ -200,7 +200,7 @@ def write_ico(name, canvas):
     data = struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", W, H, 16, 0, 1, 4, len(img), 22) + img
     with open(os.path.join(OUT, name), "wb") as f:
         f.write(data)
-    print("ICO", name, len(data), "byte")
+    print("ICO", name, len(data), "bytes")
 
 def write_bmp(name, px, w, h):
     stride = ((w+1)//2 + 3) & ~3
@@ -214,7 +214,7 @@ def write_bmp(name, px, w, h):
     fh = struct.pack("<2sIHHI", b"BM", offset + len(body), 0, 0, offset)
     with open(os.path.join(OUT, name), "wb") as f:
         f.write(fh + dib + pal + bytes(body))
-    print("BMP", name, offset + len(body), "byte")
+    print("BMP", name, offset + len(body), "bytes")
 
 write_ico("RECNET.ICO", recnet_icon())
 write_ico("ARRAY.ICO", array_icon())
@@ -226,7 +226,7 @@ write_ico("RECALIB.ICO", recalib_icon())
 px, w, h = statcalc_bmp_pixels()
 write_bmp("STATCALC.BMP", px, w, h)
 
-# verifica di riletture
+# structural verification of the written files
 for f in ["RECNET.ICO","ARRAY.ICO","BITMAP.ICO","CATCHBOX.ICO","CALCULUS.ICO","RECKON.ICO","RECALIB.ICO"]:
     d = open(os.path.join(OUT,f),"rb").read()
     assert d[0:4] == b"\x00\x00\x01\x00" and d[4:6] == b"\x01\x00", f
@@ -234,4 +234,4 @@ for f in ["RECNET.ICO","ARRAY.ICO","BITMAP.ICO","CATCHBOX.ICO","CALCULUS.ICO","R
 d = open(os.path.join(OUT,"STATCALC.BMP"),"rb").read()
 assert d[0:2] == b"BM" and struct.unpack("<I", d[14:18])[0] == 40
 assert struct.unpack("<ii", d[18:26]) == (48, 24)
-print("VERIFICA STRUTTURALE: OK (7 ICO validi, BMP 48x24 valido)")
+print("STRUCTURAL VERIFICATION: OK (7 valid ICOs, valid 48x24 BMP)")
